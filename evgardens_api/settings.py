@@ -110,7 +110,7 @@ DATABASES = {
         'CONN_MAX_AGE': 0,
         'CONN_HEALTH_CHECKS': True,
         'OPTIONS': {
-            'sslmode': database_options.get('sslmode', ['require'])[0],
+            'sslmode': database_options.get('sslmode', ['require'])[0].replace('\\r', '').replace('\\n', '').strip(),
             'connect_timeout': 10,
         },
     }

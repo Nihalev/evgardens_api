@@ -16,6 +16,7 @@ from rest_framework import status
 from .authentication import SupabaseAuthentication
 from .serializers import PlatsSerializer
 from .models import Plants
+from .audit import record_admin_action
 
 
 class PlantView(APIView):
@@ -46,7 +47,8 @@ class PlantView(APIView):
             return unauthorized
         serializer = PlatsSerializer(data=request.data)
         if serializer.is_valid():
-            serializer.save()
+            plant = serializer.save()
+            record_admin_action(request.user, 'create', plant, {'product_name': plant.product_name})
             return Response({"status": "success", "data": serializer.data}, status=status.HTTP_200_OK)
         else:
             return Response({"status": "error", "data": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
@@ -68,7 +70,14 @@ class PlantView(APIView):
         item = Plants.objects.get(id=id)
         serializer = PlatsSerializer(item,data=reqest.data,partial=True)
         if serializer.is_valid():
-            serializer.save()
+            before_name = item.product_name
+            plant = serializer.save()
+            record_admin_action(
+                reqest.user,
+                'update',
+                plant,
+                {'product_name_before': before_name, 'product_name_after': plant.product_name},
+            )
             return Response({"status": "success", "data": serializer.data},status=status.HTTP_200_OK)
         else:
             return Response({"status": "error", "data": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
@@ -78,5 +87,7 @@ class PlantView(APIView):
         if unauthorized:
             return unauthorized
         item =  get_object_or_404(Plants,id=id)
+        deleted_name = item.product_name
         item.delete()
+        record_admin_action(request.user, 'delete', item, {'product_name': deleted_name})
         return Response({"status":"success","data":"item_deleted"})

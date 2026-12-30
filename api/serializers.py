@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Plants
+from .models import AuditLog, Plants
 
 class PlatsSerializer(serializers.ModelSerializer):
     product_name = serializers.CharField(max_length=200)
@@ -13,3 +13,9 @@ class PlatsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Plants
         fields = ('__all__')
+
+
+class AuditLogSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AuditLog
+        fields = ('id', 'actor_id', 'actor_email', 'action', 'entity_type', 'entity_id', 'metadata', 'created_at')
