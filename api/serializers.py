@@ -19,6 +19,7 @@ class PlatsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Plants
         fields = ('__all__')
+        read_only_fields = ('updated_at',)
 
 
 class AuditLogSerializer(serializers.ModelSerializer):

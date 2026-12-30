@@ -15,6 +15,7 @@ class Plants(models.Model):
     inventory_status = models.CharField(max_length=20, default='owned')
     health_notes = models.TextField(blank=True, default='')
     collection = models.CharField(max_length=60, blank=True, default='')
+    updated_at = models.DateTimeField(auto_now=True)
 
 
 class HealthEntry(models.Model):
