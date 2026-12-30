@@ -29,8 +29,19 @@ class PlantView(APIView):
             )
         return None
 
-    def post(self, request):
+    def _require_admin(self, request):
         unauthorized = self._require_authentication(request)
+        if unauthorized:
+            return unauthorized
+        if not getattr(request.user, 'is_admin', False):
+            return Response(
+                {'status': 'error', 'data': 'Administrator access required.'},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        return None
+
+    def post(self, request):
+        unauthorized = self._require_admin(request)
         if unauthorized:
             return unauthorized
         serializer = PlatsSerializer(data=request.data)
@@ -51,7 +62,7 @@ class PlantView(APIView):
         return Response(serializer.data)
     
     def patch(self,reqest,id=None):
-        unauthorized = self._require_authentication(reqest)
+        unauthorized = self._require_admin(reqest)
         if unauthorized:
             return unauthorized
         item = Plants.objects.get(id=id)
@@ -63,7 +74,7 @@ class PlantView(APIView):
             return Response({"status": "error", "data": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
         
     def delete(self,request,id=None):
-        unauthorized = self._require_authentication(request)
+        unauthorized = self._require_admin(request)
         if unauthorized:
             return unauthorized
         item =  get_object_or_404(Plants,id=id)

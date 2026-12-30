@@ -8,10 +8,12 @@ from rest_framework.exceptions import AuthenticationFailed
 class SupabaseUser:
     is_authenticated = True
 
-    def __init__(self, payload):
+    def __init__(self, payload, is_admin=False):
         self.id = payload.get('id')
         self.email = payload.get('email', '')
         self.username = self.email
+        self.role = 'admin' if is_admin else 'user'
+        self.is_admin = is_admin
 
     def __str__(self):
         return self.email
@@ -44,4 +46,10 @@ class SupabaseAuthentication(BaseAuthentication):
         if response.status_code != 200:
             raise AuthenticationFailed('Invalid or expired access token.')
 
-        return SupabaseUser(response.json()), token
+        payload = response.json()
+        admin_emails = {
+            email.strip().lower()
+            for email in os.environ.get('ADMIN_EMAILS', '').split(',')
+            if email.strip()
+        }
+        return SupabaseUser(payload, payload.get('email', '').lower() in admin_emails), token

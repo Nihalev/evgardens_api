@@ -3,7 +3,7 @@ from .models import Plants
 
 class PlatsSerializer(serializers.ModelSerializer):
     product_name = serializers.CharField(max_length=200)
-    product_image = serializers.CharField()
+    product_image = serializers.CharField(required=False, allow_blank=True)
     category = serializers.CharField(max_length=100, required=False)
     light_requirement = serializers.CharField(max_length=100, required=False, allow_blank=True)
     watering_frequency = serializers.CharField(max_length=100, required=False, allow_blank=True)
