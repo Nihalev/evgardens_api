@@ -23,3 +23,6 @@ Supabase email/password session.
 
 Plant images are stored in the Supabase `plant-images` Storage bucket and plant
 records include an optional `next_watering_date` reminder.
+
+The Angular frontend reports runtime errors and sampled performance traces to
+the configured Sentry project.
