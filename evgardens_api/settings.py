@@ -107,8 +107,11 @@ DATABASES = {
         'PASSWORD': unquote(parsed_database_url.password or ''),
         'HOST': parsed_database_url.hostname,
         'PORT': str(parsed_database_url.port or 5432),
+        'CONN_MAX_AGE': 0,
+        'CONN_HEALTH_CHECKS': True,
         'OPTIONS': {
             'sslmode': database_options.get('sslmode', ['require'])[0],
+            'connect_timeout': 10,
         },
     }
 }
