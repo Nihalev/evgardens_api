@@ -36,7 +36,7 @@ class PlantView(APIView):
         unauthorized = self._require_authentication(request)
         if unauthorized:
             return unauthorized
-        if not getattr(request.user, 'is_admin', False):
+        if not getattr(request.user, 'can_manage', False):
             return Response(
                 {'status': 'error', 'data': 'Administrator access required.'},
                 status=status.HTTP_403_FORBIDDEN,

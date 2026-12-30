@@ -8,12 +8,13 @@ from rest_framework.exceptions import AuthenticationFailed
 class SupabaseUser:
     is_authenticated = True
 
-    def __init__(self, payload, is_admin=False):
+    def __init__(self, payload, role='viewer'):
         self.id = payload.get('id')
         self.email = payload.get('email', '')
         self.username = self.email
-        self.role = 'admin' if is_admin else 'user'
-        self.is_admin = is_admin
+        self.role = role
+        self.is_admin = role == 'admin'
+        self.can_manage = role in ('admin', 'editor')
 
     def __str__(self):
         return self.email
@@ -52,4 +53,11 @@ class SupabaseAuthentication(BaseAuthentication):
             for email in os.environ.get('ADMIN_EMAILS', '').split(',')
             if email.strip()
         }
-        return SupabaseUser(payload, payload.get('email', '').lower() in admin_emails), token
+        editor_emails = {
+            email.strip().lower()
+            for email in os.environ.get('EDITOR_EMAILS', '').split(',')
+            if email.strip()
+        }
+        email = payload.get('email', '').lower()
+        role = 'admin' if email in admin_emails else ('editor' if email in editor_emails else 'viewer')
+        return SupabaseUser(payload, role), token

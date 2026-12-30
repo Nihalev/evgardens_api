@@ -15,6 +15,7 @@ Configure these variables in Vercel before deploying:
 - `SUPABASE_URL`: the Supabase project URL.
 - `SUPABASE_PUBLISHABLE_KEY`: the public Supabase key used to validate access tokens.
 - `ADMIN_EMAILS`: comma-separated emails allowed to create, edit, and delete plants.
+- `EDITOR_EMAILS`: comma-separated emails allowed to create, edit, and delete plants without admin dashboard access.
 
 The backend now uses Supabase PostgreSQL instead of MongoDB. Run
 `python manage.py migrate` once after configuring `DATABASE_URL`.
