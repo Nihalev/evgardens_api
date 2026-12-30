@@ -5,6 +5,7 @@ from .admin_views import AuditLogView
 from .care_views import CareStatsView, HealthEntryView
 from .sharing_views import PlantIdentificationView, PublicPlantView, SharePlantView
 from .team_views import TeamInviteVerifyView, TeamInviteView
+from .integration_views import ClimateView, DiseasePestView, WebhookView
 
 urlpatterns = [
     path('item/', PlantView.as_view()),
@@ -18,4 +19,7 @@ urlpatterns = [
     path('identify/', PlantIdentificationView.as_view()),
     path('team/invite/', TeamInviteView.as_view()),
     path('team/invite/verify/', TeamInviteVerifyView.as_view()),
+    path('climate/', ClimateView.as_view()),
+    path('plant/<int:plant_id>/issues/', DiseasePestView.as_view()),
+    path('webhooks/', WebhookView.as_view()),
 ]
