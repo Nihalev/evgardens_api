@@ -1,10 +1,11 @@
 from rest_framework import serializers
 from .models import Plants
 
-class PlatsSerializer(serializers.ModelSerializer):
+
+class PlantsSerializer(serializers.ModelSerializer):
     product_name = serializers.CharField(max_length=200)
-    product_image = serializers.CharField(max_length=200000000000000000000000)
+    product_image = serializers.CharField()
 
     class Meta:
         model = Plants
-        fields = ('__all__')
+        fields = '__all__'
