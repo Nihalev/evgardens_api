@@ -6,10 +6,12 @@ from .audit import record_admin_action
 from .authentication import SupabaseAuthentication
 from .models import HealthEntry, Plants
 from .serializers import HealthEntrySerializer
+from .throttling import IpRateThrottle
 
 
 class HealthEntryView(APIView):
     authentication_classes = [SupabaseAuthentication]
+    throttle_classes = [IpRateThrottle]
 
     def _admin(self, request):
         return getattr(request.user, 'is_admin', False)
@@ -34,15 +36,22 @@ class HealthEntryView(APIView):
 
 class CareStatsView(APIView):
     authentication_classes = [SupabaseAuthentication]
+    throttle_classes = [IpRateThrottle]
 
     def get(self, request):
         if not getattr(request.user, 'is_admin', False):
             return Response({'status': 'error', 'data': 'Administrator access required.'}, status=403)
         plants = Plants.objects.all()
+        categories = {}
+        for plant in plants:
+            category = plant.category or 'Other'
+            categories[category] = categories.get(category, 0) + 1
         return Response({'status': 'success', 'data': {
             'total': plants.count(),
             'owned': plants.filter(inventory_status='owned').count(),
             'wishlist': plants.filter(inventory_status='wishlist').count(),
             'needs_watering': plants.filter(next_watering_date__isnull=False).count(),
             'needs_fertilizing': plants.filter(next_fertilizing_date__isnull=False).count(),
+            'activity_count': HealthEntry.objects.count(),
+            'category_breakdown': categories,
         }})

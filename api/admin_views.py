@@ -4,10 +4,12 @@ from rest_framework.views import APIView
 from .authentication import SupabaseAuthentication
 from .models import AuditLog
 from .serializers import AuditLogSerializer
+from .throttling import IpRateThrottle
 
 
 class AuditLogView(APIView):
     authentication_classes = [SupabaseAuthentication]
+    throttle_classes = [IpRateThrottle]
 
     def get(self, request):
         if not getattr(request.user, 'is_admin', False):

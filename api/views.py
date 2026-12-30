@@ -17,10 +17,12 @@ from .authentication import SupabaseAuthentication
 from .serializers import PlatsSerializer
 from .models import Plants
 from .audit import record_admin_action
+from .throttling import IpRateThrottle
 
 
 class PlantView(APIView):
     authentication_classes = [SupabaseAuthentication]
+    throttle_classes = [IpRateThrottle]
 
     def _require_authentication(self, request):
         if not request.user.is_authenticated:
