@@ -8,3 +8,4 @@ class Plants(models.Model):
     light_requirement = models.CharField(max_length=100, blank=True, default='')
     watering_frequency = models.CharField(max_length=100, blank=True, default='')
     description = models.TextField(blank=True, default='')
+    next_watering_date = models.DateField(blank=True, null=True)

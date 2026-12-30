@@ -19,3 +19,6 @@ The backend now uses Supabase PostgreSQL instead of MongoDB. Run
 `python manage.py migrate` once after configuring `DATABASE_URL`.
 Browsing is public; creating, editing, and deleting plants require a valid
 Supabase email/password session.
+
+Plant images are stored in the Supabase `plant-images` Storage bucket and plant
+records include an optional `next_watering_date` reminder.
