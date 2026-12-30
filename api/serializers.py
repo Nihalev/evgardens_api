@@ -14,6 +14,7 @@ class PlatsSerializer(serializers.ModelSerializer):
     tags = serializers.ListField(child=serializers.CharField(max_length=40), required=False)
     inventory_status = serializers.ChoiceField(choices=['owned', 'wishlist', 'available', 'archived'], required=False)
     health_notes = serializers.CharField(required=False, allow_blank=True)
+    collection = serializers.CharField(max_length=60, required=False, allow_blank=True)
 
     class Meta:
         model = Plants

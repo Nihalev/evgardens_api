@@ -14,6 +14,7 @@ class Plants(models.Model):
     tags = models.JSONField(default=list, blank=True)
     inventory_status = models.CharField(max_length=20, default='owned')
     health_notes = models.TextField(blank=True, default='')
+    collection = models.CharField(max_length=60, blank=True, default='')
 
 
 class HealthEntry(models.Model):
