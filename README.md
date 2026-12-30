@@ -12,6 +12,10 @@ Configure these variables in Vercel before deploying:
 - `DATABASE_URL`: the Supabase PostgreSQL transaction-pooler connection string.
 - `CORS_ALLOW_ALL_ORIGINS=False`
 - `CORS_ALLOWED_ORIGINS`: comma-separated frontend origins.
+- `SUPABASE_URL`: the Supabase project URL.
+- `SUPABASE_PUBLISHABLE_KEY`: the public Supabase key used to validate access tokens.
 
 The backend now uses Supabase PostgreSQL instead of MongoDB. Run
 `python manage.py migrate` once after configuring `DATABASE_URL`.
+Browsing is public; creating, editing, and deleting plants require a valid
+Supabase email/password session.

@@ -13,12 +13,26 @@ from django.shortcuts import get_object_or_404
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from .authentication import SupabaseAuthentication
 from .serializers import PlatsSerializer
 from .models import Plants
 
 
 class PlantView(APIView):
+    authentication_classes = [SupabaseAuthentication]
+
+    def _require_authentication(self, request):
+        if not request.user.is_authenticated:
+            return Response(
+                {'status': 'error', 'data': 'Authentication required.'},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
+        return None
+
     def post(self, request):
+        unauthorized = self._require_authentication(request)
+        if unauthorized:
+            return unauthorized
         serializer = PlatsSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save()
@@ -37,6 +51,9 @@ class PlantView(APIView):
         return Response(serializer.data)
     
     def patch(self,reqest,id=None):
+        unauthorized = self._require_authentication(reqest)
+        if unauthorized:
+            return unauthorized
         item = Plants.objects.get(id=id)
         serializer = PlatsSerializer(item,data=reqest.data,partial=True)
         if serializer.is_valid():
@@ -46,6 +63,9 @@ class PlantView(APIView):
             return Response({"status": "error", "data": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
         
     def delete(self,request,id=None):
+        unauthorized = self._require_authentication(request)
+        if unauthorized:
+            return unauthorized
         item =  get_object_or_404(Plants,id=id)
         item.delete()
         return Response({"status":"success","data":"item_deleted"})
