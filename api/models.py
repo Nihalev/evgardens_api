@@ -9,6 +9,22 @@ class Plants(models.Model):
     watering_frequency = models.CharField(max_length=100, blank=True, default='')
     description = models.TextField(blank=True, default='')
     next_watering_date = models.DateField(blank=True, null=True)
+    last_watered_date = models.DateField(blank=True, null=True)
+    next_fertilizing_date = models.DateField(blank=True, null=True)
+    tags = models.JSONField(default=list, blank=True)
+    inventory_status = models.CharField(max_length=20, default='owned')
+    health_notes = models.TextField(blank=True, default='')
+
+
+class HealthEntry(models.Model):
+    plant = models.ForeignKey(Plants, on_delete=models.CASCADE, related_name='health_entries')
+    author_email = models.EmailField(blank=True, default='')
+    notes = models.TextField()
+    photo_url = models.URLField(blank=True, default='')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ('-created_at',)
 
 
 class AuditLog(models.Model):

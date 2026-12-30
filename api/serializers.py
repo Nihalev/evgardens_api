@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import AuditLog, Plants
+from .models import AuditLog, HealthEntry, Plants
 
 class PlatsSerializer(serializers.ModelSerializer):
     product_name = serializers.CharField(max_length=200)
@@ -9,6 +9,11 @@ class PlatsSerializer(serializers.ModelSerializer):
     watering_frequency = serializers.CharField(max_length=100, required=False, allow_blank=True)
     description = serializers.CharField(required=False, allow_blank=True)
     next_watering_date = serializers.DateField(required=False, allow_null=True)
+    last_watered_date = serializers.DateField(required=False, allow_null=True)
+    next_fertilizing_date = serializers.DateField(required=False, allow_null=True)
+    tags = serializers.ListField(child=serializers.CharField(max_length=40), required=False)
+    inventory_status = serializers.ChoiceField(choices=['owned', 'wishlist', 'available', 'archived'], required=False)
+    health_notes = serializers.CharField(required=False, allow_blank=True)
 
     class Meta:
         model = Plants
@@ -19,3 +24,10 @@ class AuditLogSerializer(serializers.ModelSerializer):
     class Meta:
         model = AuditLog
         fields = ('id', 'actor_id', 'actor_email', 'action', 'entity_type', 'entity_id', 'metadata', 'created_at')
+
+
+class HealthEntrySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HealthEntry
+        fields = ('id', 'plant', 'author_email', 'notes', 'photo_url', 'created_at')
+        read_only_fields = ('author_email',)
