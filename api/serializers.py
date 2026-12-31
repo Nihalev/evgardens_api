@@ -17,6 +17,8 @@ class PlatsSerializer(serializers.ModelSerializer):
     collection = serializers.CharField(max_length=60, required=False, allow_blank=True)
     public_share_token = serializers.CharField(max_length=64, required=False, allow_blank=True)
     purchase_price = serializers.DecimalField(max_digits=10, decimal_places=2, required=False, allow_null=True)
+    retail_price = serializers.DecimalField(max_digits=10, decimal_places=2, required=False, allow_null=True)
+    retail_price = serializers.DecimalField(max_digits=10, decimal_places=2, required=False, allow_null=True)
     purchase_date = serializers.DateField(required=False, allow_null=True)
     location = serializers.CharField(max_length=100, required=False, allow_blank=True)
     supplier_url = serializers.URLField(required=False, allow_blank=True)

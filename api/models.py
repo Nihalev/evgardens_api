@@ -18,6 +18,7 @@ class Plants(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     public_share_token = models.CharField(max_length=64, blank=True, null=True, unique=True)
     purchase_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    retail_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     purchase_date = models.DateField(null=True, blank=True)
     location = models.CharField(max_length=100, blank=True, default='')
     supplier_url = models.URLField(blank=True, default='')
