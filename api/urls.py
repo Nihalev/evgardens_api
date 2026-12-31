@@ -6,6 +6,7 @@ from .care_views import CareStatsView, HealthEntryView
 from .sharing_views import PlantIdentificationView, PublicPlantView, SharePlantView
 from .team_views import TeamInviteVerifyView, TeamInviteView
 from .integration_views import ClimateView, DiseasePestView, WebhookView
+from .store_views import CheckoutVerifyView, CheckoutView, CheckoutWebhookView, ContactView, OrderAdminView
 
 urlpatterns = [
     path('item/', PlantView.as_view()),
@@ -22,4 +23,9 @@ urlpatterns = [
     path('climate/', ClimateView.as_view()),
     path('plant/<int:plant_id>/issues/', DiseasePestView.as_view()),
     path('webhooks/', WebhookView.as_view()),
+    path('contact/', ContactView.as_view()),
+    path('checkout/', CheckoutView.as_view()),
+    path('checkout/verify/', CheckoutVerifyView.as_view()),
+    path('checkout/webhook/', CheckoutWebhookView.as_view()),
+    path('admin/orders/', OrderAdminView.as_view()),
 ]
