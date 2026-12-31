@@ -19,6 +19,8 @@ class Plants(models.Model):
     public_share_token = models.CharField(max_length=64, blank=True, null=True, unique=True)
     purchase_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     retail_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    compare_at_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    is_bestseller = models.BooleanField(default=False)
     stock_quantity = models.PositiveIntegerField(default=0)
     purchase_date = models.DateField(null=True, blank=True)
     location = models.CharField(max_length=100, blank=True, default='')
