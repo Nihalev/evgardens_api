@@ -4,6 +4,10 @@ from .models import AuditLog, HealthEntry, Plants
 class PlatsSerializer(serializers.ModelSerializer):
     product_name = serializers.CharField(max_length=200)
     product_image = serializers.CharField(required=False, allow_blank=True)
+    product_type = serializers.ChoiceField(
+        choices=['Plants', 'Pots', 'Soils', 'Fertilisers', 'Seeds', 'Garden Tools', 'Watering Solutions', 'Pest Control', 'Gardening Decor'],
+        required=False,
+    )
     category = serializers.CharField(max_length=100, required=False)
     light_requirement = serializers.CharField(max_length=100, required=False, allow_blank=True)
     watering_frequency = serializers.CharField(max_length=100, required=False, allow_blank=True)
@@ -27,6 +31,8 @@ class PlatsSerializer(serializers.ModelSerializer):
     wishlist_url = serializers.URLField(required=False, allow_blank=True)
     scientific_name = serializers.CharField(max_length=200, required=False, allow_blank=True)
     identification_confidence = serializers.FloatField(required=False, allow_null=True)
+    rating = serializers.FloatField(required=False)
+    reviews_count = serializers.IntegerField(min_value=0, required=False)
 
     class Meta:
         model = Plants

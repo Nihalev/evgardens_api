@@ -4,6 +4,7 @@ from django.db import models
 class Plants(models.Model):
     product_name = models.CharField(max_length=200)
     product_image = models.TextField(blank=True, default='')
+    product_type = models.CharField(max_length=30, default='Plants')
     category = models.CharField(max_length=100, default='Other')
     light_requirement = models.CharField(max_length=100, blank=True, default='')
     watering_frequency = models.CharField(max_length=100, blank=True, default='')
@@ -28,6 +29,8 @@ class Plants(models.Model):
     wishlist_url = models.URLField(blank=True, default='')
     scientific_name = models.CharField(max_length=200, blank=True, default='')
     identification_confidence = models.FloatField(null=True, blank=True)
+    rating = models.FloatField(default=4.7)
+    reviews_count = models.PositiveIntegerField(default=0)
 
 
 class StoreOrder(models.Model):
